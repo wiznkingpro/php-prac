@@ -36,7 +36,7 @@
             <?php if (app()->auth::check() && (app()->auth::user()->role === 'admin' || app()->auth::user()->role === 'super_admin')): ?>
                 <td>
                     <a href="<?= app()->route->getUrl('/subscriber/edit') ?>?id=<?= (int)$sub->subscribers_id ?>">Редактировать</a>
-                    
+
                     <form method="post" action="<?= app()->route->getUrl('/subscriber/delete') ?>" style="display:inline;">
                         <?= csrf_field() ?>
                         <input type="hidden" name="id" value="<?= (int)$sub->subscribers_id ?>">

@@ -39,6 +39,6 @@ class Request
 
    public function __get($key)
 {
-    return $this->all()[$key] ?? null; // Теперь ошибки не будет, вернется пустота
+    return $this->all()[$key] ?? null;
 }
 }

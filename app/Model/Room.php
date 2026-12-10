@@ -6,15 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Room extends Model
 {
-    protected $table = 'rooms'; 
-    
-    protected $primaryKey = 'rooms_id'; 
+    protected $table = 'rooms';
+
+    protected $primaryKey = 'rooms_id';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'room_name', 
-        'room_type', 
+        'room_name',
+        'room_type',
         'departments_id'
     ];
 

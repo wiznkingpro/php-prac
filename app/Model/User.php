@@ -10,7 +10,7 @@ class User extends Model implements IdentityInterface
 {
    use HasFactory;
 
-   protected $primaryKey = 'users_id'; 
+   protected $primaryKey = 'users_id';
 
    public $timestamps = false;
    protected $fillable = [
@@ -45,7 +45,7 @@ class User extends Model implements IdentityInterface
     public function attemptIdentity(array $credentials)
     {
         return self::where([
-            'login' => $credentials['login'], 
+            'login' => $credentials['login'],
             'password' => md5($credentials['password'])
         ])->first();
     }
@@ -54,6 +54,5 @@ class User extends Model implements IdentityInterface
     {
         return $this->belongsTo(Department::class, 'departments_id', 'departments_id');
     }
-
 
 }

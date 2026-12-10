@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Subscriber extends Model
 {
-    protected $primaryKey = 'subscribers_id'; 
+    protected $primaryKey = 'subscribers_id';
 
     public $timestamps = false;
 
@@ -17,7 +17,7 @@ class Subscriber extends Model
     'birth_date',
     'status',
     'rooms_id',
-    'users_id' 
+    'users_id'
 ];
 
     public function user()
@@ -30,7 +30,6 @@ class Subscriber extends Model
         return $this->belongsTo(Room::class, 'rooms_id', 'rooms_id');
     }
 
-    // Связь с телефонами
     public function phones()
     {
         return $this->hasMany(Phone::class, 'subscribers_id', 'subscribers_id');

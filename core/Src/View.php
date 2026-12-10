@@ -18,7 +18,6 @@ class View
        $this->data = $data;
    }
 
-
    private function getRoot(): string
    {
        global $app;
@@ -27,7 +26,6 @@ class View
 
        return $_SERVER['DOCUMENT_ROOT'] . $root . $path;
    }
-
 
    private function getPathToMain(): string
    {

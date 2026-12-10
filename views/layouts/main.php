@@ -15,10 +15,10 @@
         <div class="logo">
             <a href="<?= app()->route->getUrl('/') ?>">Справочник</a>
         </div>
-        
+
         <nav class="nav-links">
     <a href="<?= app()->route->getUrl('/') ?>">Абоненты</a>
-    
+
     <?php if (!app()->auth::check()): ?>
         <a href="<?= app()->route->getUrl('/login') ?>" class="btn-login">Вход</a>
     <?php else: ?>
@@ -37,7 +37,7 @@
         <a href="<?= app()->route->getUrl('/profile') ?>" class="user-name">
             (<?= e(app()->auth::user()->first_name) ?> <?= e(app()->auth::user()->last_name) ?>)
         </a>
-        
+
         <a href="<?= app()->route->getUrl('/logout') ?>" class="btn-logout">Выход</a>
     <?php endif; ?>
 </nav>
@@ -49,7 +49,6 @@
         <?= $content ?? '' ?>
     </section>
 </main>
-
 
 </body>
 </html>

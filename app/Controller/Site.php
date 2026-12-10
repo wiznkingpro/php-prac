@@ -2,8 +2,8 @@
 
 namespace Controller;
 
-use Model\Phone; 
-use Model\Subscriber; 
+use Model\Phone;
+use Model\Subscriber;
 use Model\User;
 use Model\Device;
 use Model\Department;
@@ -36,7 +36,6 @@ class Site
     {
         return (new View())->render('site.hello', ['message' => 'Система управления абонентами']);
     }
-
 
     public function signup(Request $request): string
     {
@@ -77,7 +76,7 @@ class Site
                 return (new View())->render('site.signup', ['message' => 'Пользователь зарегистрирован']);
             }
         }
-        
+
         $departments = Department::all();
         return (new View())->render('site.signup', ['departments' => $departments]);
     }
@@ -85,7 +84,7 @@ class Site
     public function login(Request $request): string
     {
         if ($request->method === 'GET') return (new View())->render('site.login');
-        
+
         if (Auth::attempt($request->all())) {
             app()->route->redirect('/');
         }
@@ -98,13 +97,12 @@ class Site
         app()->route->redirect('/');
     }
 
-
     public function adminPanel(Request $request): string
     {
         if (!Auth::user() || (Auth::user()->role !== 'admin' && Auth::user()->role !== 'super_admin')) {
             app()->route->redirect('/');
         }
-        
+
         $users = User::all();
         $departments = Department::all();
         return (new View())->render('site.admin', ['users' => $users, 'departments' => $departments]);
@@ -132,7 +130,6 @@ class Site
         }
         app()->route->redirect('/admin');
     }
-
 
     public function createSubscriber(Request $request): string
     {
@@ -176,7 +173,7 @@ class Site
         if (!Auth::user() || (Auth::user()->role !== 'admin' && Auth::user()->role !== 'super_admin')) {
             app()->route->redirect('/');
         }
-        
+
         $id = (int)($request->get('id') ?? $request->id);
         $subscriber = Subscriber::with('phones')->where('subscribers_id', $id)->first();
         if (!$subscriber) {
@@ -350,7 +347,7 @@ class Site
     {
         $subId = (int)($request->get('id') ?? $request->id);
         $subscriber = Subscriber::with(['phones', 'room.department'])->where('subscribers_id', $subId)->first();
-        
+
         $phones = collect($subscriber ? $subscriber->phones->toArray() : [])->all();
 
         return (new View())->render('site.subscriber_phones', [
@@ -408,8 +405,6 @@ class Site
             'byRoom' => $byRoom
         ]);
     }
-
-    // --- JSON API (ПР6) ---
 
     public function json($data, int $status = 200): void
     {
