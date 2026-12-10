@@ -82,7 +82,9 @@ CREATE TABLE `phones` (
   `status` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT 'active',
   PRIMARY KEY (`phones_id`),
   KEY `fk_phones_subscriber` (`subscribers_id`),
-  KEY `fk_phones_device` (`device_id`)
+  KEY `fk_phones_device` (`device_id`),
+  CONSTRAINT `fk_phones_device` FOREIGN KEY (`device_id`) REFERENCES `device` (`device_id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_phones_subscriber` FOREIGN KEY (`subscribers_id`) REFERENCES `subscribers` (`subscribers_id`) ON DELETE SET NULL
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -109,7 +111,8 @@ CREATE TABLE `rooms` (
   `room_type` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `departments_id` int DEFAULT NULL,
   PRIMARY KEY (`rooms_id`),
-  KEY `fk_rooms_department` (`departments_id`)
+  KEY `fk_rooms_department` (`departments_id`),
+  CONSTRAINT `fk_rooms_department` FOREIGN KEY (`departments_id`) REFERENCES `departments` (`departments_id`) ON DELETE SET NULL
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -141,7 +144,9 @@ CREATE TABLE `subscribers` (
   `users_id` int DEFAULT NULL,
   PRIMARY KEY (`subscribers_id`),
   KEY `fk_subscribers_room` (`rooms_id`),
-  KEY `fk_subscribers_user` (`users_id`)
+  KEY `fk_subscribers_user` (`users_id`),
+  CONSTRAINT `fk_subscribers_room` FOREIGN KEY (`rooms_id`) REFERENCES `rooms` (`rooms_id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_subscribers_user` FOREIGN KEY (`users_id`) REFERENCES `users` (`users_id`) ON DELETE SET NULL
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -174,7 +179,8 @@ CREATE TABLE `users` (
   `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`users_id`),
   UNIQUE KEY `login` (`login`),
-  KEY `fk_users_department` (`departments_id`)
+  KEY `fk_users_department` (`departments_id`),
+  CONSTRAINT `fk_users_department` FOREIGN KEY (`departments_id`) REFERENCES `departments` (`departments_id`) ON DELETE SET NULL
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -197,4 +203,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-11  2:29:43
+-- Dump completed on 2026-12-11  2:47:47
