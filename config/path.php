@@ -9,5 +9,5 @@ return [
        'core/src'
    ],
    'routes' => 'routes',
-   'views' => 'views'
+   'views' => '/../views'
 ];
